@@ -61,7 +61,7 @@ export function PhotoStrip({ photos }: { photos: Photo[] }) {
             if (event.key === "ArrowRight") step(1);
             if (event.key === "ArrowLeft") step(-1);
           }}
-          className="flood-blue flex max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] flex-col gap-0 p-3 text-base ring-0 sm:max-w-4xl sm:p-4"
+          className="flex max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] flex-col gap-0 bg-paper p-3 text-base text-blue ring-0 sm:max-w-4xl sm:p-4"
         >
           {current && openIndex !== null && (
             <>
@@ -75,10 +75,10 @@ export function PhotoStrip({ photos }: { photos: Photo[] }) {
               />
               <div className="mt-3 flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
                 <div className="max-w-[40rem]">
-                  <DialogTitle className="heading text-xl text-paper">
+                  <DialogTitle className="font-display text-xl leading-none font-extrabold">
                     Photo {openIndex + 1} of {photos.length}
                   </DialogTitle>
-                  <DialogDescription className="mt-1 text-base text-paper">
+                  <DialogDescription className="mt-1 text-base text-blue">
                     {current.alt}
                   </DialogDescription>
                 </div>
@@ -97,7 +97,7 @@ export function PhotoStrip({ photos }: { photos: Photo[] }) {
                   >
                     Next
                   </button>
-                  <DialogClose className="border-2 bg-paper px-3 py-1.5 text-blue">
+                  <DialogClose className="border-2 border-blue bg-blue px-3 py-1.5 text-paper">
                     Close
                   </DialogClose>
                 </div>

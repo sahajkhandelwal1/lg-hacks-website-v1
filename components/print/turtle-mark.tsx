@@ -3,8 +3,8 @@ import { cn } from "@/lib/utils";
 // Geometry shared by the mark: a hexagon shell cut into six facets,
 // with a head and four legs poking out like a five-point star.
 const CENTER = 32;
-const SHELL_RADIUS = 17;
-const LIMB_REACH = 26;
+const SHELL_RADIUS = 19;
+const LIMB_REACH = 27;
 
 const point = (angleDeg: number, radius: number) => {
   const a = (angleDeg * Math.PI) / 180;
@@ -19,9 +19,9 @@ const SHELL_ANGLES = [90, 30, -30, -90, -150, 150];
 
 type TurtleMarkProps = {
   className?: string;
-  /** Colour of the limbs and dark shell facets. */
+  /** Colour of the limbs and the lines on the shell. */
   ink?: string;
-  /** Colour of the light shell facets. */
+  /** Colour of the shell. */
   accent?: string;
 };
 
@@ -46,22 +46,27 @@ export function TurtleMark({
           key={angle}
           points={`${CENTER},${CENTER} ${point(angle, LIMB_REACH)}`}
           stroke={ink}
-          strokeWidth="8"
+          // The head (pointing up) is a little thicker than the legs.
+          strokeWidth={angle === 90 ? 11 : 8}
           strokeLinecap="round"
           fill="none"
         />
       ))}
-      {SHELL_ANGLES.map((angle, i) => (
-        <polygon
+      {/* Shell: a solid hexagon, with a line to each corner for the facets. */}
+      <polygon
+        points={SHELL_ANGLES.map((angle) => point(angle, SHELL_RADIUS)).join(" ")}
+        fill={accent}
+        stroke={ink}
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      {SHELL_ANGLES.map((angle) => (
+        <polyline
           key={angle}
-          points={`${CENTER},${CENTER} ${point(angle, SHELL_RADIUS)} ${point(
-            SHELL_ANGLES[(i + 1) % 6],
-            SHELL_RADIUS,
-          )}`}
-          fill={i % 2 === 0 ? accent : ink}
-          stroke={accent}
-          strokeWidth="0.75"
-          strokeLinejoin="round"
+          points={`${CENTER},${CENTER} ${point(angle, SHELL_RADIUS)}`}
+          stroke={ink}
+          strokeWidth="1.5"
+          fill="none"
         />
       ))}
     </svg>

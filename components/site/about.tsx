@@ -1,14 +1,16 @@
 import type { CSSProperties } from "react";
+import { Halftone } from "@/components/print/halftone";
 import { site } from "@/content/site";
 
 export function About() {
   const { record } = site;
+  const roomPhoto = site.photos.find((p) => p.slug === site.roomPhoto);
 
   return (
     <section id="about" className="flood-blue">
       <div className="sheet py-16 lg:py-24">
         <h2
-          className="display max-w-[16ch] text-[clamp(2.75rem,7.5vw,6.5rem)]"
+          className="display text-[clamp(2.75rem,9.4vw,8.25rem)] text-balance"
           style={{ "--wdth": 68 } as CSSProperties}
         >
           One day from idea to working demo
@@ -24,14 +26,24 @@ export function About() {
         </ul>
 
         {/* Results from past editions, set as one sentence rather than
-            a grid of stats. */}
-        <p
-          className="display mt-16 max-w-[24ch] text-[clamp(1.9rem,4.6vw,3.9rem)] leading-[0.95] normal-case"
-          style={{ "--wdth": 62 } as CSSProperties}
-        >
-          {record.editions} {record.hackers} hackers, {record.projects} projects
-          built, {record.prizes} in prizes.
-        </p>
+            a grid of stats, next to a wide shot of the room. */}
+        <div className="mt-16 grid items-end gap-x-10 gap-y-10 lg:grid-cols-12">
+          <p
+            className="display text-[clamp(1.9rem,4.6vw,3.9rem)] leading-[0.95] normal-case lg:col-span-7"
+            style={{ "--wdth": 62 } as CSSProperties}
+          >
+            {record.editions} {record.hackers} hackers, {record.projects}{" "}
+            projects built, {record.prizes} in prizes.
+          </p>
+          {roomPhoto && (
+            <Halftone
+              photo={roomPhoto}
+              dot={5}
+              plate="orange"
+              className="aspect-[3/2] lg:col-span-5"
+            />
+          )}
+        </div>
       </div>
     </section>
   );

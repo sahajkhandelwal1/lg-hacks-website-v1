@@ -59,22 +59,26 @@ function PeopleGroup({
       </h2>
       <p className="mt-4 max-w-[44ch]">{intro}</p>
 
-      <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-        {people.length > 0
-          ? people.map((person) => (
-              <li key={person.name}>
-                <PersonCard person={person} />
-              </li>
-            ))
-          : Array.from({ length: emptySlots }, (_, i) => (
-              <li key={i}>
-                <div className="slot aspect-[4/5]">
-                  <Stamp tilt={TILTS[i % TILTS.length]}>TBA</Stamp>
-                </div>
-                <p className="mt-3 text-base">{emptyLabel}</p>
-              </li>
-            ))}
-      </ul>
+      {people.length > 0 ? (
+        <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {people.map((person) => (
+            <li key={person.name}>
+              <PersonCard person={person} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        // Empty frames stay four across, even on a phone, so a section
+        // with nothing to show yet doesn't take over the screen.
+        <ul className="mt-8 grid grid-cols-4 gap-3 sm:gap-4">
+          {Array.from({ length: emptySlots }, (_, i) => (
+            <li key={i} className="slot aspect-[4/5]">
+              <Stamp tilt={TILTS[i % TILTS.length]}>TBA</Stamp>
+              <span className="sr-only">{emptyLabel}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

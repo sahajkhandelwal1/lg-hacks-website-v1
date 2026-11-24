@@ -27,10 +27,12 @@ export function MobileMenu({ links, discordUrl }: MobileMenuProps) {
       <SheetContent
         side="right"
         showCloseButton={false}
-        className="flood-blue w-full max-w-none border-0 p-6 text-base shadow-none data-[side=right]:w-full data-[side=right]:sm:max-w-none"
+        className="flood-blue w-full max-w-none border-0 bg-blue p-6 text-base text-paper shadow-none data-[side=right]:w-full data-[side=right]:border-l-0 data-[side=right]:sm:max-w-none"
       >
         <div className="flex items-center justify-between">
-          <SheetTitle className="heading text-2xl text-paper">Menu</SheetTitle>
+          <SheetTitle className="font-display text-2xl leading-none font-extrabold text-paper">
+            Menu
+          </SheetTitle>
           <SheetClose className="heading border-2 px-3 py-1.5 text-lg">
             Close
           </SheetClose>

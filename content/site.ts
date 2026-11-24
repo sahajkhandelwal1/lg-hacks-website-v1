@@ -154,6 +154,8 @@ export const site = {
   // ---- Photos from LG Hacks 1 and 2.0 --------------------------------
   // Files live in /public/photos as <slug>-800.webp and <slug>-1600.webp.
   heroPhoto: "heads-down",
+  /** Wide shot shown beside the totals in the About panel. */
+  roomPhoto: "cafeteria",
   photos: [
     {
       slug: "heads-down",
