@@ -18,8 +18,9 @@ type HalftoneProps = {
 };
 
 /**
- * A photo printed as blue halftone dots. The effect is CSS only
- * (see `.halftone` in app/globals.css), so it stays sharp at any size.
+ * A photo printed in blue ink with a halftone dot texture. The effect
+ * is CSS only (see `.halftone` in app/globals.css), so it stays sharp
+ * at any size.
  */
 export function Halftone({
   photo,
@@ -39,6 +40,16 @@ export function Halftone({
       data-plate={plate}
       style={{ "--dot": `${dot}px` } as CSSProperties}
     >
+      {/* Smooth copy underneath, so the picture stays readable. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        className="halftone-tone"
+        src={src}
+        alt=""
+        aria-hidden="true"
+        loading={loading}
+        decoding="async"
+      />
       <div className="halftone-screen">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} alt={photo.alt} loading={loading} decoding="async" />

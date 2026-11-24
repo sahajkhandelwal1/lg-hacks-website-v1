@@ -12,6 +12,14 @@ function PersonCard({ person }: { person: Person }) {
           className="halftone aspect-[4/5]"
           style={{ "--dot": "5px" } as CSSProperties}
         >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="halftone-tone"
+            src={person.photo}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
           <div className="halftone-screen">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={person.photo} alt="" loading="lazy" decoding="async" />

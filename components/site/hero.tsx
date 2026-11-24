@@ -16,8 +16,7 @@ export function Hero() {
       className="sheet grid gap-x-10 gap-y-10 pt-4 pb-16 lg:grid-cols-12 lg:pt-8 lg:pb-24"
     >
       <div className="lg:col-span-7">
-        {/* Two lines set at opposite widths so both fill the column,
-            the way wood type is locked up on a poster. */}
+        {/* One line of expanded type, sized to fill the column. */}
         <h1 aria-label={site.name} className="hero-lockup">
           <span
             aria-hidden="true"
@@ -25,13 +24,6 @@ export function Hero() {
             style={{ "--wdth": 140, fontSize: "var(--line-1)" } as CSSProperties}
           >
             LG Hacks
-          </span>
-          <span
-            aria-hidden="true"
-            className="display mt-[0.05em] tracking-[0.005em]"
-            style={{ "--wdth": 56, fontSize: "var(--line-2)" } as CSSProperties}
-          >
-            Three point oh
           </span>
         </h1>
 
@@ -71,7 +63,7 @@ export function Hero() {
         <Halftone
           photo={photo}
           size={1600}
-          dot={7}
+          dot={6}
           priority
           className="aspect-[4/5] w-[calc(100%-1.75rem)] lg:h-full lg:min-h-[34rem] lg:aspect-auto"
         />

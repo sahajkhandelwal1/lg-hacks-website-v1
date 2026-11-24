@@ -65,8 +65,9 @@ hero and the About panel.
   overprint colour.
 - **Type.** Anybody (headlines, a variable font used from very condensed to
   very expanded) and Schibsted Grotesk (text).
-- **Halftone.** Done in CSS, not by editing the images. See `.halftone` in
-  `app/globals.css` and `components/print/halftone.tsx`.
+- **Halftone.** Done in CSS, not by editing the images: a dot screen over a
+  smooth one-colour copy of the photo. To make the dots stronger or gentler,
+  change `--screen` on `.halftone` in `app/globals.css`.
 - **Motion.** One animation on load (the orange plate slides into register)
   and the photo strip. Both stop for people who ask their device for reduced
   motion.
