@@ -144,7 +144,7 @@ export function DayScene() {
         <div className="relative mt-8 h-6 w-full max-w-[min(40rem,100%)]" aria-hidden="true">
           <div className="absolute inset-x-0 top-1/2 h-[2px] -translate-y-1/2 rounded-full bg-ink/12" />
           <div
-            className="absolute top-1/2 h-[8px] -translate-y-1/2 rounded-full bg-sky-deep"
+            className="day-build-window absolute top-1/2 h-[8px] -translate-y-1/2 rounded-full bg-sky-deep"
             style={{
               left: `${pct(BUILD_START)}%`,
               width: `${pct(BUILD_END) - pct(BUILD_START)}%`,

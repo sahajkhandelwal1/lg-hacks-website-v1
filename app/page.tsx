@@ -8,10 +8,11 @@ import { Footer } from "@/components/site/footer";
 import { Nav } from "@/components/site/nav";
 import { Sponsors } from "@/components/site/sponsors";
 import { TextReveal } from "@/components/ui/text-reveal";
+import "./field-notes.css";
 
 export default function Home() {
   return (
-    <>
+    <div className="field-notes">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
@@ -21,8 +22,7 @@ export default function Home() {
       <Nav />
       <main id="main">
         <HeroScene />
-        {/* The hero's dark carries on through the statement. */}
-        <div data-nav="dark" className="bg-night text-paper">
+        <div data-nav="dark" className="scene-statement bg-night text-paper">
           <TextReveal>
             No entry fee. No experience needed. Breakfast and lunch are on us.
             All you bring is a laptop.
@@ -36,6 +36,6 @@ export default function Home() {
         <Faq />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

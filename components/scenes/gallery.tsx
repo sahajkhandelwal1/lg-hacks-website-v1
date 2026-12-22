@@ -13,6 +13,13 @@ const photos = picks
   .map((slug) => site.photos.find((p) => p.slug === slug))
   .filter((p) => p !== undefined);
 
+const captions: Record<string, string> = {
+  "red-hoodie": "Build time at LG Hacks.",
+  "can-tower": "A team makes a tower out of the day’s soda cans.",
+  "two-laptops": "Two hackers work side by side.",
+  "window-table": "A team makes a window table its workspace.",
+};
+
 function Strip() {
   return (
     <ul className="flex gap-4 md:gap-6">
@@ -22,13 +29,18 @@ function Strip() {
           className="relative h-[min(64svh,38rem)] shrink-0 overflow-hidden rounded-[22px] bg-paper/5 max-md:h-[52svh]"
           style={{ aspectRatio: `${p.width} / ${p.height}` }}
         >
-          <Image
-            src={`/photos/${p.slug}-1600.webp`}
-            alt={p.alt}
-            fill
-            sizes="(min-width: 768px) 60vw, 90vw"
-            className="object-cover"
-          />
+          <figure className="contents">
+            <Image
+              src={`/photos/${p.slug}-1600.webp`}
+              alt={p.alt}
+              fill
+              sizes="(min-width: 768px) 60vw, 90vw"
+              className="object-cover"
+            />
+            <figcaption className="field-caption field-gallery-caption">
+              {captions[p.slug]}
+            </figcaption>
+          </figure>
         </li>
       ))}
     </ul>
@@ -68,7 +80,7 @@ export function GalleryScene() {
 
   if (!motionOk) {
     return (
-      <section ref={ref} data-nav="dark" className="bg-night py-24 text-paper md:py-32">
+      <section ref={ref} className="scene-gallery bg-night py-24 text-paper md:py-32">
         <div className="frame">{heading}</div>
         <div className={`mt-10 overflow-x-auto pb-4 ${pad}`}>
           <Strip />
@@ -80,8 +92,7 @@ export function GalleryScene() {
   return (
     <section
       ref={ref}
-      data-nav="dark"
-      className="relative bg-night text-paper"
+      className="scene-gallery relative bg-night text-paper"
       // As tall as the strip is wide, so scrolling down moves it 1:1.
       style={{ height: `calc(100svh + ${distance}px)` }}
     >

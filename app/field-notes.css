@@ -1,0 +1,186 @@
+.field-notes {
+  --field-paper: #eef4f9;
+  --field-ink: #142944;
+  --field-dark: #142741;
+  --field-soft-ink: #435972;
+  --field-blue: #164984;
+  --field-rule: #30578763;
+  --field-serif: Georgia, "Times New Roman", serif;
+  background: var(--field-paper);
+  color: var(--field-ink);
+}
+
+.field-notes > header {
+  border-bottom: 1px solid var(--field-rule);
+}
+
+.field-notes > header[data-tone="light"] {
+  background-color: rgb(238 244 249 / 0.94);
+  color: var(--field-ink);
+}
+
+.field-notes > header[data-tone="dark"] {
+  background-color: rgb(20 39 65 / 0.92);
+}
+
+.field-notes > header a[href="#top"] {
+  font-family: var(--field-serif);
+  font-size: 1.05rem;
+}
+
+.field-notes > header[data-tone="light"] a[href="#top"] {
+  color: var(--field-blue);
+}
+
+.field-notes #top {
+  background: var(--field-paper);
+  color: var(--field-ink);
+}
+
+.field-notes .hero-intro h1 {
+  width: 100%;
+  padding: 0.10em 0.04em 0.19em;
+  border-block: 3px double var(--field-rule);
+  color: var(--field-blue);
+  font: 700 clamp(3.25rem, 10.7vw, 9rem) / 0.91 var(--field-serif);
+  letter-spacing: -0.085em;
+  text-wrap: initial;
+}
+
+.field-notes .hero-intro h1 em {
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.field-notes .hero-deck {
+  max-width: 44ch;
+  color: var(--field-soft-ink);
+}
+
+.field-notes .hero-actions {
+  margin-top: 1.15rem;
+}
+
+.field-notes :is(.hero-signup, footer .pill) {
+  border-radius: 0.2rem;
+  background: var(--field-blue);
+  color: #ffffff;
+}
+
+.field-notes :is(.hero-signup, footer .pill):hover {
+  background: #103667;
+}
+
+.field-notes .hero-actions .textlink,
+.field-notes #faq .textlink {
+  color: var(--field-blue);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.field-notes .hero-static-photo {
+  border-radius: 2px;
+}
+
+.field-notes #top img {
+  object-position: 50% 68%;
+}
+
+.field-notes .hero-photo-shade {
+  background: linear-gradient(to top, rgb(20 39 65 / 0.82), transparent 29%);
+}
+
+.field-notes .field-caption {
+  color: var(--field-ink);
+  font: italic clamp(0.76rem, 1.5vw, 0.95rem) / 1.32 var(--field-serif);
+}
+
+.field-notes :is(.field-hero-caption, .field-gallery-caption) {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  border-top: 1px solid var(--field-rule);
+  background: var(--field-paper);
+  padding: 0.5rem 0.75rem;
+}
+
+.field-notes :is(.scene-statement, .scene-numbers, footer > div) {
+  background-color: var(--field-dark);
+  color: var(--field-paper);
+}
+
+.field-notes .scene-statement p {
+  font-family: var(--field-serif);
+  font-size: clamp(2.45rem, 5.5vw, 5.3rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+}
+
+.field-notes .scene-numbers .tnum {
+  color: #d5e8fa;
+}
+
+.field-notes #sponsors,
+.field-notes #details {
+  background-color: #ffffff;
+}
+
+.field-notes .scene-gallery {
+  background-color: var(--field-paper);
+  color: var(--field-ink);
+  border-block: 1px solid var(--field-rule);
+}
+
+.field-notes .scene-gallery h2 {
+  border-bottom: 3px double var(--field-rule);
+  padding-bottom: 0.6rem;
+}
+
+.field-notes .scene-gallery li {
+  border: 1px solid var(--field-rule);
+  border-radius: 2px;
+}
+
+.field-notes #day {
+  background-color: #eaf2f9;
+}
+
+.field-notes .day-build-window {
+  background-color: var(--field-blue);
+}
+
+.field-notes :is(.scene-gallery, #details, #faq) h2,
+.field-notes #day h2.display-lg {
+  color: var(--field-blue);
+  font-family: var(--field-serif);
+  font-weight: 700;
+}
+
+.field-notes #faq {
+  border-top: 3px double var(--field-rule);
+}
+
+.field-notes footer > div:last-child {
+  border-color: rgb(223 237 250 / 0.28);
+  color: #c3d6e9;
+}
+
+.field-notes footer .display-lg {
+  font-family: var(--field-serif);
+  font-weight: 400;
+}
+
+@media (max-width: 500px) {
+  .field-notes .hero-intro h1 {
+    font-size: clamp(2.65rem, 12vw, 3.8rem);
+  }
+
+  .field-notes .hero-deck {
+    margin-top: 1rem;
+  }
+
+  .field-notes .hero-actions {
+    margin-top: 0.85rem;
+  }
+}

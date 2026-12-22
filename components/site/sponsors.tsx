@@ -1,5 +1,6 @@
 import { CopyEmail } from "@/components/site/copy-email";
 import { site } from "@/content/site";
+import { cn } from "@/lib/utils";
 
 export function Sponsors() {
   const { sponsors, sponsorship } = site;
@@ -9,18 +10,28 @@ export function Sponsors() {
     <section id="sponsors" className="bg-paper py-24 md:py-32">
       <div className="frame text-center">
         <h2 className="text-[17px] font-medium text-graphite">Made possible by</h2>
-        <ul className="mt-12 flex flex-wrap items-center justify-center gap-x-20 gap-y-10">
+        <ul className="mx-auto mt-11 grid max-w-lg grid-cols-2 items-center gap-x-6 gap-y-5 sm:gap-x-10">
           {sponsors.map((s) => {
             const logo = s.logo ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={s.logo} alt={s.name} className="h-10 w-auto md:h-14" />
+              <img
+                src={s.logo}
+                alt={s.name}
+                className={cn(
+                  "mx-auto w-full object-contain",
+                  s.featured ? "h-auto max-w-[24rem]" : "h-24 max-w-[9rem]",
+                )}
+              />
             ) : (
               <span className="text-3xl font-semibold">{s.name}</span>
             );
             return (
-              <li key={s.name}>
+              <li key={s.name} className={cn(s.featured && "col-span-full border-b border-border pb-7")}>
                 {s.link ? (
-                  <a href={s.link} className="block opacity-90 transition-opacity hover:opacity-100">
+                  <a
+                    href={s.link}
+                    className={cn("mx-auto block", s.featured ? "max-w-[24rem]" : "max-w-[9rem]")}
+                  >
                     {logo}
                   </a>
                 ) : (

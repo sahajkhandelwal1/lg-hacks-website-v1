@@ -46,6 +46,7 @@ export function Nav() {
 
   return (
     <header
+      data-tone={dark ? "dark" : "light"}
       className={cn(
         "fixed inset-x-0 top-0 z-40 backdrop-blur-xl backdrop-saturate-150 transition-[background-color,color,box-shadow] duration-300",
         dark ? "bg-night/75 text-paper" : "bg-paper/75 text-ink",

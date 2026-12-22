@@ -16,6 +16,7 @@ export type Sponsor = {
   name: string;
   /** Path under /public, e.g. "/sponsors/acme.svg". Without one, the name is set as a wordmark. */
   logo?: string;
+  featured?: boolean;
   /** Set the name beside the logo, for marks that don't include it. */
   showName?: boolean;
   link?: string;
@@ -111,8 +112,9 @@ export const site = {
   judges: [] as Person[],
   team: [] as Person[],
   sponsors: [
-    { name: "Citadel", logo: "/sponsors/citadel.svg", link: "https://www.citadel.com" },
+    { name: "Citadel", logo: "/sponsors/citadel-blue.svg", link: "https://www.citadel.com", featured: true },
     { name: "Crackd", logo: "/sponsors/crackd.svg", link: "https://crackd.it" },
+    { name: "SendCutSend", logo: "/sponsors/sendcutsend.jpg", link: "https://sendcutsend.com/" },
   ] as Sponsor[],
 
   /** How many empty slots to draw while the lists above are empty. */

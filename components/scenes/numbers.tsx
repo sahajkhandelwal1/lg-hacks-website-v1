@@ -63,7 +63,7 @@ export function NumbersScene() {
 
   if (!motionOk) {
     return (
-      <section ref={ref} data-nav="dark" className="bg-night py-28 text-paper">
+      <section ref={ref} data-nav="dark" className="scene-numbers bg-night py-28 text-paper">
         <div className="frame text-center">
           {heading}
           <dl className="mt-12 grid gap-12 md:grid-cols-3">
@@ -80,7 +80,7 @@ export function NumbersScene() {
   }
 
   return (
-    <section ref={ref} data-nav="dark" className="relative h-[230vh] bg-night text-paper">
+    <section ref={ref} data-nav="dark" className="scene-numbers relative h-[230vh] bg-night text-paper">
       <div className="sticky top-0 h-svh overflow-hidden">
         <div className="absolute inset-x-0 top-[14vh] text-center">{heading}</div>
         {stats.map((s, i) => (
