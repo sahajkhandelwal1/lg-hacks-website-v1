@@ -1,50 +1,129 @@
-import { TurtleMark } from "@/components/print/turtle-mark";
-import { MobileMenu } from "@/components/site/mobile-menu";
-import { site } from "@/content/site";
+"use client";
 
-export const NAV_LINKS = [
-  { href: "#about", label: "About" },
-  { href: "#schedule", label: "Schedule" },
-  { href: "#prizes", label: "Prizes" },
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer";
+import { TurtleMark } from "@/components/site/turtle-mark";
+import { site } from "@/content/site";
+import { cn } from "@/lib/utils";
+
+const links = [
   { href: "#sponsors", label: "Sponsors" },
+  { href: "#day", label: "The day" },
+  { href: "#details", label: "Details" },
   { href: "#faq", label: "FAQ" },
 ];
 
 export function Nav() {
+  const [scrolled, setScrolled] = useState(false);
+  const [dark, setDark] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8);
+      // Switch to the dark bar while a dark scene sits under it.
+      const under = [...document.querySelectorAll<HTMLElement>("[data-nav=dark]")].some(
+        (el) => {
+          const r = el.getBoundingClientRect();
+          return r.top <= 24 && r.bottom >= 24;
+        },
+      );
+      setDark(under);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const signUp = site.registrationUrl ?? site.links.discord;
+  const signUpLabel = site.registrationUrl ? "Register" : "Join the Discord";
+
   return (
-    <header className="sheet flex items-center justify-between gap-6 py-5">
-      <a
-        href="#top"
-        className="heading flex items-center text-2xl"
-        aria-label="LG Hacks, back to top"
-      >
-        <span aria-hidden="true">{"{"}</span>
-        <TurtleMark className="mx-0.5 size-9" />
-        <span aria-hidden="true">{"}"}</span>
-        <span className="ml-2.5">LG Hacks</span>
-      </a>
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-40 backdrop-blur-xl backdrop-saturate-150 transition-[background-color,color,box-shadow] duration-300",
+        dark ? "bg-night/75 text-paper" : "bg-paper/75 text-ink",
+        scrolled && !dark && "shadow-[0_1px_0_var(--color-border)]",
+      )}
+    >
+      <div className="frame flex h-12 items-center justify-between gap-6">
+        <a href="#top" className="flex items-center gap-2 text-[15px] font-semibold tracking-[-0.01em]">
+          <TurtleMark className="size-6" />
+          LG Hacks
+        </a>
 
-      <nav aria-label="Sections" className="hidden md:block">
-        <ul className="flex items-center gap-7 font-medium">
-          {NAV_LINKS.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} className="link-nav">
-                {link.label}
+        <nav aria-label="Sections" className="max-md:hidden">
+          <ul className="flex items-center gap-1">
+            {links.map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  className="px-3 py-2 text-[13px] opacity-75 transition-opacity hover:opacity-100"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <a
+            href={signUp}
+            className={cn(
+              "pill h-8 px-3.5 text-[13px] max-sm:hidden",
+              dark ? "pill-light" : "pill-ink",
+            )}
+          >
+            {signUpLabel}
+          </a>
+
+          <Drawer>
+            <DrawerTrigger
+              className={cn(
+                "grid size-10 place-items-center rounded-full md:hidden",
+                dark ? "hover:bg-paper/10" : "hover:bg-cloud",
+              )}
+              aria-label="Open menu"
+            >
+              <Menu className="size-5" />
+            </DrawerTrigger>
+            <DrawerContent className="bg-paper px-6 pb-8 text-ink">
+              <div className="flex items-center justify-between pt-4">
+                <DrawerTitle className="text-lg font-semibold">
+                  LG Hacks
+                </DrawerTitle>
+                <DrawerClose
+                  className="grid size-10 place-items-center rounded-full hover:bg-cloud"
+                  aria-label="Close menu"
+                >
+                  <X className="size-5" />
+                </DrawerClose>
+              </div>
+              <ul className="mt-4">
+                {links.map((l) => (
+                  <li key={l.href} className="border-b border-border">
+                    <DrawerClose asChild>
+                      <a href={l.href} className="block py-3.5 text-2xl font-semibold tracking-[-0.02em]">
+                        {l.label}
+                      </a>
+                    </DrawerClose>
+                  </li>
+                ))}
+              </ul>
+              <a href={signUp} className="pill pill-ink mt-6 w-full">
+                {signUpLabel}
               </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <a
-        href={site.links.discord}
-        className="button-ink hidden md:inline-flex"
-        data-size="small"
-      >
-        Join the Discord
-      </a>
-
-      <MobileMenu links={NAV_LINKS} discordUrl={site.links.discord} />
+            </DrawerContent>
+          </Drawer>
+        </div>
+      </div>
     </header>
   );
 }

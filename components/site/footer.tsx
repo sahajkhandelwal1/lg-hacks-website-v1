@@ -1,36 +1,40 @@
-import { TurtleMark } from "@/components/print/turtle-mark";
+import { TurtleMark } from "@/components/site/turtle-mark";
 import { site } from "@/content/site";
 
-const LINKS = [
-  { href: site.links.discord, label: "Discord" },
-  { href: site.links.instagram, label: "Instagram" },
-  { href: site.links.linkedin, label: "LinkedIn" },
-  { href: site.links.devpost, label: "Past projects on Devpost" },
-];
-
 export function Footer() {
+  const signUp = site.registrationUrl ?? site.links.discord;
+  const more = [
+    { href: site.links.instagram, label: "Instagram" },
+    { href: site.links.linkedin, label: "LinkedIn" },
+    { href: site.links.devpost, label: "Devpost" },
+    { href: site.links.discord, label: "Discord" },
+  ];
+
   return (
-    <footer className="sheet py-12">
-      <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-6">
-        <p className="heading flex items-center text-3xl">
-          <span aria-hidden="true">{"{"}</span>
-          <TurtleMark className="mx-0.5 size-11" />
-          <span aria-hidden="true">{"}"}</span>
-          <span className="ml-3">LG Hacks</span>
-        </p>
-        <ul className="flex flex-wrap gap-x-7 gap-y-2 font-medium">
-          {LINKS.map((link) => (
-            <li key={link.label}>
-              <a href={link.href} className="link-ink">
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+    <footer>
+      <div data-nav="dark" className="bg-night py-28 text-center text-paper md:py-36">
+        <div className="frame flex flex-col items-center">
+          <TurtleMark colored className="size-16" />
+          <p className="display-lg mt-8">See you there.</p>
+          <a href={signUp} className="pill pill-leaf mt-10">
+            {site.registrationUrl ? "Register" : "Join the Discord"}
+          </a>
+        </div>
       </div>
-      <p className="mt-8 max-w-[70ch] border-t-2 pt-6 text-sm">
-        {site.organizer}
-      </p>
+      <div data-nav="dark" className="border-t border-paper/10 bg-night py-10 text-[13px] text-paper/55">
+        <div className="frame flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+          <p className="max-w-[70ch] leading-relaxed">{site.organizer}</p>
+          <ul className="flex shrink-0 gap-5">
+            {more.map((l) => (
+              <li key={l.label}>
+                <a href={l.href} className="hover:text-paper hover:underline">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </footer>
   );
 }

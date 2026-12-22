@@ -14,8 +14,10 @@ export type Person = {
 
 export type Sponsor = {
   name: string;
-  /** Path under /public, e.g. "/sponsors/acme.svg" */
-  logo: string;
+  /** Path under /public, e.g. "/sponsors/acme.svg". Without one, the name is set as a wordmark. */
+  logo?: string;
+  /** Set the name beside the logo, for marks that don't include it. */
+  showName?: boolean;
   link?: string;
 };
 
@@ -108,7 +110,10 @@ export const site = {
 
   judges: [] as Person[],
   team: [] as Person[],
-  sponsors: [] as Sponsor[],
+  sponsors: [
+    { name: "Citadel", logo: "/sponsors/citadel.svg", link: "https://www.citadel.com" },
+    { name: "Crackd", logo: "/sponsors/crackd.svg", link: "https://crackd.it" },
+  ] as Sponsor[],
 
   /** How many empty slots to draw while the lists above are empty. */
   placeholderSlots: { judges: 4, team: 4, sponsors: 6 },

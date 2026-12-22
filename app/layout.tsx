@@ -1,32 +1,31 @@
-import type { Metadata } from "next";
-import { Anybody, Schibsted_Grotesk } from "next/font/google";
-import "./globals.css";
+import type { Metadata, Viewport } from "next";
+import { Onest } from "next/font/google";
+import { Toaster } from "@/components/ui/sonner";
 import { site } from "@/content/site";
+import "./globals.css";
 
-// Display face: one variable font that goes from very condensed to very
-// expanded, so each headline line can be set to fill the same width.
-const display = Anybody({
+const onest = Onest({
+  variable: "--font-onest",
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const text = Schibsted_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-text",
-  display: "swap",
+  weight: "variable",
 });
 
 export const metadata: Metadata = {
-  title: `${site.name} | Free high school hackathon`,
+  title: `${site.name}: a free one-day hackathon for Bay Area high schoolers`,
   description: site.description,
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${text.variable} antialiased`}>
-      <body>{children}</body>
+    <html lang="en" className={`${onest.variable} antialiased`}>
+      <body>
+        {children}
+        <Toaster />
+      </body>
     </html>
   );
 }

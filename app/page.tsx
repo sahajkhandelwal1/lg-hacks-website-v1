@@ -1,27 +1,38 @@
-import { About } from "@/components/site/about";
+import { DayScene } from "@/components/scenes/day";
+import { Details } from "@/components/scenes/details";
+import { GalleryScene } from "@/components/scenes/gallery";
+import { HeroScene } from "@/components/scenes/hero";
+import { NumbersScene } from "@/components/scenes/numbers";
 import { Faq } from "@/components/site/faq";
 import { Footer } from "@/components/site/footer";
-import { Hero } from "@/components/site/hero";
 import { Nav } from "@/components/site/nav";
-import { People } from "@/components/site/people";
-import { PhotoStrip } from "@/components/site/photo-strip";
-import { Prizes } from "@/components/site/prizes";
-import { Schedule } from "@/components/site/schedule";
 import { Sponsors } from "@/components/site/sponsors";
-import { site } from "@/content/site";
+import { TextReveal } from "@/components/ui/text-reveal";
 
 export default function Home() {
   return (
     <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+      >
+        Skip to content
+      </a>
       <Nav />
-      <main>
-        <Hero />
-        <PhotoStrip photos={site.photos} />
-        <About />
-        <Schedule />
-        <Prizes />
-        <People />
+      <main id="main">
+        <HeroScene />
+        {/* The hero's dark carries on through the statement. */}
+        <div data-nav="dark" className="bg-night text-paper">
+          <TextReveal>
+            No entry fee. No experience needed. Breakfast and lunch are on us.
+            All you bring is a laptop.
+          </TextReveal>
+        </div>
+        <NumbersScene />
         <Sponsors />
+        <GalleryScene />
+        <DayScene />
+        <Details />
         <Faq />
       </main>
       <Footer />
