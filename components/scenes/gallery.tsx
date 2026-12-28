@@ -13,12 +13,6 @@ const photos = picks
   .map((slug) => site.photos.find((p) => p.slug === slug))
   .filter((p) => p !== undefined);
 
-const captions: Record<string, string> = {
-  "red-hoodie": "Build time at LG Hacks.",
-  "can-tower": "A team makes a tower out of the day’s soda cans.",
-  "two-laptops": "Two hackers work side by side.",
-  "window-table": "A team makes a window table its workspace.",
-};
 
 function Strip() {
   return (
@@ -37,9 +31,6 @@ function Strip() {
               sizes="(min-width: 768px) 60vw, 90vw"
               className="object-cover"
             />
-            <figcaption className="field-caption field-gallery-caption">
-              {captions[p.slug]}
-            </figcaption>
           </figure>
         </li>
       ))}

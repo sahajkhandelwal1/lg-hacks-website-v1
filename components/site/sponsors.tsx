@@ -1,4 +1,3 @@
-import { CopyEmail } from "@/components/site/copy-email";
 import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 
@@ -29,7 +28,7 @@ export function Sponsors() {
               <li key={s.name} className={cn(s.featured && "col-span-full border-b border-border pb-7")}>
                 {s.link ? (
                   <a
-                    href={s.link}
+                    href={s.link} target="_blank" rel="noopener noreferrer"
                     className={cn("mx-auto block", s.featured ? "max-w-[24rem]" : "max-w-[9rem]")}
                   >
                     {logo}
@@ -46,7 +45,6 @@ export function Sponsors() {
           <a href={`mailto:${sponsorship.email}?subject=${subject}`} className="textlink">
             Email us
           </a>
-          <CopyEmail email={sponsorship.email} />
         </div>
       </div>
     </section>

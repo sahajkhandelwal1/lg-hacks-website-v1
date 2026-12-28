@@ -122,6 +122,7 @@
 }
 
 .field-notes #sponsors,
+.field-notes #prizes,
 .field-notes #details {
   background-color: #ffffff;
 }
@@ -150,11 +151,129 @@
   background-color: var(--field-blue);
 }
 
-.field-notes :is(.scene-gallery, #details, #faq) h2,
+.field-notes :is(.scene-gallery, #prizes, #ai-ml-track, #details, #faq) h2,
 .field-notes #day h2.display-lg {
   color: var(--field-blue);
   font-family: var(--field-serif);
   font-weight: 700;
+}
+
+.field-notes #ai-ml-track {
+  border-top: 3px double var(--field-rule);
+}
+
+.field-notes .prize-podium > li {
+  border: 1px solid var(--field-rule);
+  background: #e2edf8;
+}
+
+.field-notes .prize-podium > li:first-child {
+  background-color: var(--field-blue);
+  color: white;
+}
+
+.field-notes .prize-podium > li:last-child {
+  background-color: var(--field-paper);
+}
+
+.field-notes .prize-podium h3 {
+  font: 700 clamp(1.65rem, 3.7vw, 3.4rem) / 1 var(--field-serif);
+  letter-spacing: -0.055em;
+}
+
+.field-notes .track-photo {
+  background: white;
+  border: 1px solid var(--field-rule);
+  box-shadow: 0.55rem 0.55rem 0 #c5d8ec;
+}
+
+.field-notes #raffle {
+  background:
+    repeating-linear-gradient(115deg, transparent 0 23px, #e0effa14 23px 24px),
+    var(--field-dark);
+}
+
+.field-notes #raffle h2 {
+  font-family: var(--field-serif);
+  color: var(--field-blue);
+}
+
+.field-notes .raffle-ticket {
+  view-timeline-name: --raffle;
+  color: var(--field-ink);
+}
+
+.raffle-body {
+  background: #e4effa;
+  --edge: bottom;
+  --notch: top;
+}
+
+.raffle-stub {
+  background: #d0e2f4;
+  color: var(--field-blue);
+  --edge: top;
+  --notch: bottom;
+  transform-origin: top left;
+}
+
+.raffle-body, .raffle-stub {
+  mask:
+    radial-gradient(circle at var(--notch), transparent 12px, black 13px),
+    radial-gradient(circle at var(--edge), transparent 2px, black 2.5px) 0 0 / 10px 100%;
+  mask-composite: intersect;
+}
+
+@media (min-width: 640px) {
+  .raffle-body {
+    --edge: right;
+    --notch: left;
+  }
+
+  .raffle-stub {
+    --edge: left;
+    --notch: right;
+    transform-origin: bottom left;
+  }
+
+  .raffle-body, .raffle-stub {
+    mask-size: auto, 100% 10px;
+  }
+}
+
+@media (min-width: 768px) {
+  .field-notes .prize-podium > li {
+    min-height: clamp(10.5rem, 15vw, 12rem);
+  }
+
+  .field-notes .prize-podium > li:first-child {
+    min-height: 14rem;
+  }
+
+  .field-notes .prize-podium > li:last-child {
+    min-height: clamp(8.75rem, 12.5vw, 10.5rem);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .field-notes :is(.prize-podium > li, .track-photo) {
+      animation: award-rise linear both;
+      animation-timeline: view(block);
+      animation-range: entry 5% entry 75%;
+    }
+  }
+}
+
+@keyframes award-rise {
+  from {
+    opacity: 0.6;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .field-notes #faq {
@@ -183,4 +302,148 @@
   .field-notes .hero-actions {
     margin-top: 0.85rem;
   }
+}
+
+.field-notes .prize-podium > li {
+  position: relative;
+  background-image: radial-gradient(#729ac044 1px, transparent 1px);
+  background-size: 7px 7px;
+}
+
+.place-ribbon {
+  position: absolute;
+  width: 3.8rem;
+  right: 1rem;
+  top: 50%;
+  translate: 0 -50%;
+  rotate: 10deg;
+  filter: drop-shadow(3px 4px 0 #14294433);
+}
+
+@media (max-width: 767px) {
+  .field-notes .prize-podium > li {
+    padding-right: 5.5rem;
+    min-height: 6rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .field-notes .prize-podium {
+    margin-top: 7.5rem;
+  }
+
+  .place-ribbon {
+    width: clamp(5.75rem, 9vw, 7.5rem);
+    top: 0;
+    right: 10%;
+  }
+
+  .prize-podium > li:first-child .place-ribbon {
+    rotate: -10deg;
+  }
+}
+
+.track-network {
+  width: clamp(9rem, 17vw, 14rem);
+  margin-bottom: 1.5rem;
+  color: var(--field-blue);
+}
+
+.track-photo {
+  position: relative;
+  rotate: 1.5deg;
+  padding: .5rem .5rem 0;
+}
+
+.track-photo::after {
+  content: "";
+  position: absolute;
+  width: 34%;
+  height: 2rem;
+  background: #ffe4a1bf;
+  top: -1rem;
+  left: 33%;
+  rotate: -5deg;
+}
+
+.ticket-earbuds {
+  width: 5.25rem;
+}
+
+.ticket-bars {
+  margin-top: .65rem;
+  height: 1.6rem;
+  background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 5px, currentColor 5px 6px, transparent 6px 8px, currentColor 8px 12px, transparent 12px 14px, currentColor 14px 15px, transparent 15px 19px);
+}
+
+@media (min-width: 640px) {
+  .ticket-earbuds {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .place-ribbon {
+    transition: rotate .35s, scale .35s;
+  }
+
+  .prize-podium > li:hover .place-ribbon {
+    rotate: 0deg;
+    scale: 1.09;
+  }
+
+  @supports (animation-timeline: view()) {
+    .track-network line {
+      stroke-dasharray: 1;
+      animation: connect-nodes linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
+    .field-notes .raffle-ticket {
+      animation: ticket-tilt linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+
+    .raffle-stub {
+      animation: tear-down linear both;
+      animation-timeline: --raffle;
+      animation-range: cover 38% cover 68%;
+    }
+
+    @media (min-width: 640px) {
+      .raffle-ticket {
+        width: 90%;
+      }
+
+      .raffle-stub {
+        animation-name: tear-right;
+      }
+    }
+  }
+}
+
+@keyframes connect-nodes {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes ticket-tilt {
+  from { rotate: -4deg; }
+  to { rotate: 0deg; }
+}
+
+@keyframes tear-right {
+  0% { transform: none; }
+  50% { transform: rotate(6deg); }
+  65% { transform: translate(1vw, 4px) rotate(7deg); }
+  100% { transform: translate(min(2.5vw, 3rem), 3.5rem) rotate(5deg); }
+}
+
+@keyframes tear-down {
+  0% { transform: none; }
+  50% { transform: rotate(3deg); }
+  65% { transform: translateY(6px) rotate(4deg); }
+  100% { transform: translateY(2.75rem) rotate(2deg); }
 }

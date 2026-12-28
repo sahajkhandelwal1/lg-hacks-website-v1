@@ -106,14 +106,22 @@ export const site = {
     { place: "First place", rewards: [] },
     { place: "Second place", rewards: [] },
     { place: "Third place", rewards: [] },
-    { place: "Most creative", rewards: [] },
   ] as Prize[],
+  aiMlTrack: {
+    title: "AI/ML Track",
+    description: "Build a project that puts artificial intelligence or machine learning to work. The winning project in this track will receive a separate award from the track sponsor.",
+    announcement: "Sponsor and prize details are coming soon.",
+  },
+  raffle: {
+    title: "AirPods raffle",
+    description: "We’ll raffle off Apple AirPods at LG Hacks 3.0. Entry details are coming soon.",
+  },
 
   judges: [] as Person[],
   team: [] as Person[],
   sponsors: [
     { name: "Citadel", logo: "/sponsors/citadel-blue.svg", link: "https://www.citadel.com", featured: true },
-    { name: "Crackd", logo: "/sponsors/crackd.svg", link: "https://crackd.it" },
+    { name: "Crackd", logo: "/sponsors/crackd.png", link: "https://crackd.it" },
     { name: "SendCutSend", logo: "/sponsors/sendcutsend.jpg", link: "https://sendcutsend.com/" },
   ] as Sponsor[],
 

@@ -19,11 +19,6 @@ const rows: { label: string; value: string; note?: string }[] = [
     note: `${clockLabel(BUILD_START)} to ${clockLabel(BUILD_END)}`,
   },
   { label: "Teams", value: "Up to four", note: "Or hack solo. There's a team mixer if you need one." },
-  {
-    label: "Prizes",
-    value: site.prizes.map((p) => p.place).join(", ").replace(/, ([^,]*)$/, " and $1"),
-    note: site.prizes.some((p) => p.rewards.length) ? undefined : "Rewards to be announced.",
-  },
   { label: "Bring", value: "A laptop, its charger and a student ID" },
 ];
 

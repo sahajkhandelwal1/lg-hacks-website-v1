@@ -15,7 +15,6 @@ import { site } from "@/content/site";
 
 const versionedName = site.name.match(/^(.*) (\d+(?:\.\d+)+)$/);
 const photo = site.photos.find((p) => p.slug === "hall") ?? site.photos[0];
-const heroCaption = "Hackers gather in the hall at a past LG Hacks.";
 
 function Intro() {
   const signUp = site.registrationUrl ?? site.links.discord;
@@ -90,7 +89,6 @@ export function HeroScene() {
     ([progress, inset]: number[]) => inset * (1 - Math.min(progress / 0.7, 1)),
   );
   const radius = useScrub(p, [0, 0.7], [2, 0]);
-  const captionOpacity = useScrub(p, [0, 0.35], [1, 0]);
   const shadeOpacity = useScrub(p, [0.35, 0.7], [0, 1]);
   const topInset = useMotionTemplate`${top}%`;
   const sideInset = useMotionTemplate`${side}%`;
@@ -117,7 +115,6 @@ export function HeroScene() {
               preload
             />
           </div>
-          <p className="field-caption mt-2">{heroCaption}</p>
         </div>
       </section>
     );
@@ -145,9 +142,6 @@ export function HeroScene() {
             className="hero-photo-shade absolute inset-0 bg-gradient-to-t from-night/60 via-transparent to-transparent"
             style={{ opacity: shadeOpacity }}
           />
-          <motion.p className="field-caption field-hero-caption" style={{ opacity: captionOpacity }}>
-            {heroCaption}
-          </motion.p>
         </motion.div>
 
         <motion.div

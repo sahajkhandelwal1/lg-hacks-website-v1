@@ -3,6 +3,7 @@ import { Details } from "@/components/scenes/details";
 import { GalleryScene } from "@/components/scenes/gallery";
 import { HeroScene } from "@/components/scenes/hero";
 import { NumbersScene } from "@/components/scenes/numbers";
+import { AiMlTrack, AirPodsRaffle, Prizes } from "@/components/scenes/prizes";
 import { Faq } from "@/components/site/faq";
 import { Footer } from "@/components/site/footer";
 import { Nav } from "@/components/site/nav";
@@ -31,6 +32,9 @@ export default function Home() {
         <NumbersScene />
         <Sponsors />
         <GalleryScene />
+        <Prizes />
+        <AiMlTrack />
+        <AirPodsRaffle />
         <DayScene />
         <Details />
         <Faq />
