@@ -56,7 +56,6 @@ export function AiMlTrack() {
                 className="object-cover"
               />
             </div>
-            <figcaption className="field-caption px-3 py-2">Build time at a past LG Hacks.</figcaption>
           </figure>
         )}
       </div>

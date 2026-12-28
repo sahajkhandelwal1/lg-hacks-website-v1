@@ -90,20 +90,6 @@
   background: linear-gradient(to top, rgb(20 39 65 / 0.82), transparent 29%);
 }
 
-.field-notes .field-caption {
-  color: var(--field-ink);
-  font: italic clamp(0.76rem, 1.5vw, 0.95rem) / 1.32 var(--field-serif);
-}
-
-.field-notes :is(.field-hero-caption, .field-gallery-caption) {
-  position: absolute;
-  bottom: 0;
-  inset-inline: 0;
-  border-top: 1px solid var(--field-rule);
-  background: var(--field-paper);
-  padding: 0.5rem 0.75rem;
-}
-
 .field-notes :is(.scene-statement, .scene-numbers, footer > div) {
   background-color: var(--field-dark);
   color: var(--field-paper);
@@ -352,7 +338,7 @@
 .track-photo {
   position: relative;
   rotate: 1.5deg;
-  padding: .5rem .5rem 0;
+  padding: .5rem;
 }
 
 .track-photo::after {
